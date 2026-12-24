@@ -1,12 +1,27 @@
 [user]
-    name = Ryan Peden
-    email = ryan.peden@gmail.com
+	name = Ryan Peden
+	email = ryan.peden@gmail.com
 
-[init]
-    defaultBranch = main
+[branch]
+	sort = -committerdate
 
-[fetch]
-    prune = true
+[commit]
+	verbose = true
 
 [diff]
-    algorithm = histogram
+	algorithm = histogram
+
+[fetch]
+	prune = true
+
+[init]
+	defaultBranch = main
+
+[merge]
+	conflictStyle = zdiff3
+
+[push]
+	autoSetupRemote = true
+
+[tag]
+	sort = version:refname

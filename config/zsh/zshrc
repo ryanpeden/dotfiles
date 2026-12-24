@@ -2,45 +2,35 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
     source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-# Homebrew
-
-[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
-
-# Path
-
-typeset -U path
-
-path=(
-    ~/.local/bin
-    /opt/homebrew/opt/grep/libexec/gnubin
-    /opt/homebrew/opt/llvm/bin
-    /opt/homebrew/opt/python@3.13/libexec/bin
-    $path
-)
-
 # Environment
 
-export CLICOLOR=1
-export LC_COLLATE=C
-export LSCOLORS="gxfxcxdxbxegedabagacad"
-
 export EDITOR=vim
-export LESS="-FR"
 
-export PYTHONBREAKPOINT=ipdb.set_trace
+# History
 
-# Python
+HISTSIZE=100000
+SAVEHIST=100000
 
-[[ -f ~/.venv/bin/activate ]] && source ~/.venv/bin/activate
+setopt EXTENDED_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt SHARE_HISTORY
+
+# Options
+
+setopt INTERACTIVE_COMMENTS
 
 # Completions
 
 typeset -U fpath
 
-[[ -n $HOMEBREW_PREFIX ]] && fpath=($HOMEBREW_PREFIX/share/zsh-completions $fpath)
+fpath=($HOMEBREW_PREFIX/share/zsh-completions $fpath)
 
 autoload -Uz compinit
 compinit -i
+
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+zstyle ':completion:*' menu select
 
 # Aliases
 
@@ -67,7 +57,5 @@ alias gst='git stash'
 
 # Theme
 
-if [[ -r $HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme ]]; then
-    source $HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme
-fi
+source $HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh

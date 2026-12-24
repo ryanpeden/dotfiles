@@ -1,15 +1,20 @@
+" Defaults
+
+unlet! skip_defaults_vim
+source $VIMRUNTIME/defaults.vim
+
 " Plugins
 
-call plug#begin('~/.vim/plugged')
-Plug 'vim-airline/vim-airline'
-Plug 'tpope/vim-commentary'
+call plug#begin()
 Plug 'airblade/vim-gitgutter'
 Plug 'preservim/nerdtree'
+Plug 'tpope/vim-commentary'
+Plug 'vim-airline/vim-airline'
 call plug#end()
 
-let g:airline_powerline_fonts = 1
-let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#buffer_nr_show = 1
+let g:airline#extensions#tabline#enabled = 1
+let g:airline_powerline_fonts = 1
 
 highlight GitGutterAdd ctermfg=2
 highlight GitGutterChange ctermfg=3
@@ -18,23 +23,25 @@ highlight SignColumn ctermbg=NONE
 
 " Options
 
-syntax on
-
-set backspace=indent,eol,start
+set autoread
+set clipboard=unnamed
 set cursorline
 set expandtab
+set hidden
 set hlsearch
 set ignorecase
-set incsearch
-set matchpairs+=<:>
 set number
 set relativenumber
 set shiftwidth=4
+set signcolumn=yes
 set smartcase
 set softtabstop=4
 set splitbelow
 set splitright
 set tabstop=4
+call mkdir(expand('~/.vim/undo'), 'p')
+set undodir=~/.vim/undo
+set undofile
 set updatetime=100
 
 " Mappings

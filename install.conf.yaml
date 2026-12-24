@@ -1,36 +1,31 @@
 - defaults:
     link:
+      create: true
       relink: true
-      force: true
-      backup: true
 
 - link:
-    ~/.config/ruff/ruff.toml:
-      create: true
-      path: config/ruff/ruff.toml
+    ~/.claude/settings.json: config/claude/settings.json
     ~/.gitconfig: config/git/gitconfig
-    ~/.jupyter/lab/user-settings/@jupyterlab/apputils-extension/themes.jupyterlab-settings:
-      create: true
-      path: config/jupyter/lab/user-settings/@jupyterlab/apputils-extension/themes.jupyterlab-settings
-    ~/.jupyter/lab/user-settings/@jupyterlab/notebook-extension/tracker.jupyterlab-settings:
-      create: true
-      path: config/jupyter/lab/user-settings/@jupyterlab/notebook-extension/tracker.jupyterlab-settings
+    ~/.jupyter/lab/user-settings/@jupyterlab/apputils-extension/themes.jupyterlab-settings: config/jupyter/lab/user-settings/@jupyterlab/apputils-extension/themes.jupyterlab-settings
+    ~/.jupyter/lab/user-settings/@jupyterlab/notebook-extension/tracker.jupyterlab-settings: config/jupyter/lab/user-settings/@jupyterlab/notebook-extension/tracker.jupyterlab-settings
     ~/.p10k.zsh: config/zsh/p10k.zsh
     ~/.tmux.conf: config/tmux/tmux.conf
     ~/.vimrc: config/vim/vimrc
+    ~/.zprofile: config/zsh/zprofile
     ~/.zshrc: config/zsh/zshrc
-    "~/Library/Application Support/Code/User/settings.json":
-      create: true
-      path: config/vscode/settings.json
+    "~/Library/Application Support/Code/User/settings.json": config/vscode/settings.json
 
 - shell:
     - command: ./scripts/setup_homebrew.sh
       description: Installing Homebrew packages
-    - command: ./scripts/setup_python.sh
-      description: Setting up Python environment
     - command: ./scripts/setup_vim.sh
       description: Setting up Vim plugins
     - command: ./scripts/setup_macos.sh
       description: Configuring macOS defaults
 
-- clean: ['~']
+- clean:
+    '~':
+    '~/.claude':
+    '~/.jupyter':
+      recursive: true
+    '~/Library/Application Support/Code/User':

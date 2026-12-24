@@ -1,0 +1,22 @@
+# Homebrew
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Path
+
+typeset -U path
+
+path=(
+    ~/.local/bin
+    $HOMEBREW_PREFIX/opt/grep/libexec/gnubin
+    $HOMEBREW_PREFIX/opt/llvm/bin
+    $path
+)
+
+# Environment
+
+export CLICOLOR=1
+export LC_COLLATE=C
+export LSCOLORS="gxfxcxdxbxegedabagacad"
+
+export LESS="-FRX"

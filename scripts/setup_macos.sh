@@ -5,6 +5,12 @@ set -euo pipefail
 command -v dockutil >/dev/null 2>&1
 
 # ==============================================================================
+# Directories
+# ==============================================================================
+
+mkdir -p "$HOME/work"
+
+# ==============================================================================
 # Defaults
 # ==============================================================================
 
@@ -13,7 +19,9 @@ defaults write -g ApplePressAndHoldEnabled -bool false
 defaults write -g InitialKeyRepeat -int 10
 defaults write -g KeyRepeat -int 1
 defaults write -g NSAutomaticCapitalizationEnabled -bool false
+defaults write -g NSAutomaticDashSubstitutionEnabled -bool false
 defaults write -g NSAutomaticPeriodSubstitutionEnabled -bool false
+defaults write -g NSAutomaticQuoteSubstitutionEnabled -bool false
 defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
 
 # Trackpad
@@ -29,7 +37,7 @@ defaults write com.apple.dock show-recents -bool false
 defaults write com.apple.dock tilesize -int 35
 
 # Menu Bar
-defaults write com.apple.menuextra.battery ShowPercent -string "YES"
+defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
 
 # Dialogs
 defaults write -g NSNavPanelExpandedStateForSaveMode -bool true
@@ -55,7 +63,6 @@ DOCK_APPS=(
     "/Applications/Google Chrome.app"
     "/System/Applications/Messages.app"
     "/System/Applications/Notes.app"
-    "/Applications/Citrix Workspace.app"
     "/Applications/Visual Studio Code.app"
     "/System/Applications/Utilities/Terminal.app"
     "/Applications/zoom.us.app"
@@ -71,7 +78,7 @@ for app in "${DOCK_APPS[@]}"; do
     [[ -d "$app" ]] && dockutil --add "$app" --no-restart
 done
 
-[[ -d "$HOME/work" ]] && dockutil --add "$HOME/work" --view list --display folder --sort name --no-restart
+dockutil --add "$HOME/work" --view list --display folder --sort name --no-restart
 [[ -d "$HOME/Downloads" ]] && dockutil --add "$HOME/Downloads" --view auto --display stack --sort datemodified --no-restart
 
 # ==============================================================================
@@ -93,5 +100,6 @@ done
 # ==============================================================================
 
 killall cfprefsd || true
+killall ControlCenter || true
 killall Dock || true
 killall Finder || true
