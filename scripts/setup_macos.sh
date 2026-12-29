@@ -61,6 +61,7 @@ defaults write com.pilotmoon.scroll-reverser ReverseMouse -bool true
 
 DOCK_APPS=(
     "/Applications/Google Chrome.app"
+    "/Applications/Claude.app"
     "/System/Applications/Messages.app"
     "/System/Applications/Notes.app"
     "/Applications/Visual Studio Code.app"
