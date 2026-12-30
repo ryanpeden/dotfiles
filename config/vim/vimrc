@@ -39,10 +39,12 @@ set softtabstop=4
 set splitbelow
 set splitright
 set tabstop=4
-call mkdir(expand('~/.vim/undo'), 'p')
+set ttymouse=sgr
 set undodir=~/.vim/undo
 set undofile
 set updatetime=100
+
+call mkdir(expand(&undodir), 'p')
 
 " Mappings
 
