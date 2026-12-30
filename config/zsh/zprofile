@@ -19,4 +19,4 @@ export CLICOLOR=1
 export LC_COLLATE=C
 export LSCOLORS="gxfxcxdxbxegedabagacad"
 
-export LESS="-FRX"
+export LESS="-FRX --mouse"
