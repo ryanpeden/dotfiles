@@ -6,6 +6,7 @@
 - link:
     ~/.claude/settings.json: config/claude/settings.json
     ~/.config/ghostty/config.ghostty: config/ghostty/config.ghostty
+    ~/.config/git/ignore: config/git/ignore
     ~/.gitconfig: config/git/gitconfig
     ~/.jupyter/lab/user-settings/@jupyterlab/apputils-extension/themes.jupyterlab-settings: config/jupyter/lab/user-settings/@jupyterlab/apputils-extension/themes.jupyterlab-settings
     ~/.jupyter/lab/user-settings/@jupyterlab/notebook-extension/tracker.jupyterlab-settings: config/jupyter/lab/user-settings/@jupyterlab/notebook-extension/tracker.jupyterlab-settings
@@ -28,6 +29,7 @@
     '~':
     '~/.claude':
     '~/.config/ghostty':
+    '~/.config/git':
     '~/.jupyter':
       recursive: true
     '~/Library/Application Support/Code/User':
