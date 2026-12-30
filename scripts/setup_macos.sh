@@ -65,7 +65,7 @@ DOCK_APPS=(
     "/System/Applications/Messages.app"
     "/System/Applications/Notes.app"
     "/Applications/Visual Studio Code.app"
-    "/System/Applications/Utilities/Terminal.app"
+    "/Applications/Ghostty.app"
     "/Applications/zoom.us.app"
     "/Applications/Spotify.app"
     "/System/Applications/Podcasts.app"
